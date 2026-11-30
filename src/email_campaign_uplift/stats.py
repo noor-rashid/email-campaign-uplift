@@ -229,3 +229,50 @@ def simulate_power(p_c: float, p_t: float, n_per_group: int, alpha: float = 0.05
             wins += 1
     power = wins/n_sims
     return power
+
+def false_positive_rate(p_values: np.ndarray, alpha: float = 0.05)-> float:
+    """when there is no effect, this will show the false alarm rate
+    
+    Args:
+        p_values: np.ndarray, p_values
+        alpha: float, chosen significance level
+    
+    Returns:
+        the false positive rate
+    
+    """
+    fr = sum(p_values <  alpha)
+    return fr / len(p_values)
+
+def aa_test_p_values(outcomes: np.ndarray, n_sims: int =2000, seed: int =42) -> np.ndarray:
+
+    """shuffles one group into two random halves n_sims times and runs the z-test on each split
+
+    Args:
+        outcomes: an array of outcomes
+        n_sims: the number of times to run the simulation
+        seed: for reproducibility
+    
+    Returns
+        an array of n_sims p_values
+
+    """
+    
+    rng = np.random.default_rng(seed)
+
+    p_values = np.empty(n_sims)
+    half = len(outcomes)//2
+    
+    for i in range(n_sims):
+        #shuffle
+        shuffle = rng.permutation(outcomes)
+        treatment_half = shuffle[:half]
+        control_half = shuffle[half:] 
+        success_t = np.sum(treatment_half)
+        success_c = np.sum(control_half)
+        size_t = len(treatment_half)
+        size_c = len(control_half)
+        _, p = z_test_two_proportion(success_t, success_c, size_t, size_c)
+        p_values[i] = p
+    
+    return p_values
