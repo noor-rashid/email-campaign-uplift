@@ -276,3 +276,34 @@ def aa_test_p_values(outcomes: np.ndarray, n_sims: int =2000, seed: int =42) -> 
         p_values[i] = p
     
     return p_values
+
+def simulate_peeking(p: float, n_per_group: int, n_looks: int, alpha: float = 0.05, n_sims: int = 2000, seed: int = 42) -> float:
+
+    """
+
+    simulate two-proportion experiment peeking and estimate the false alarm rate
+
+    Args:
+        p: float, true rate in both groups
+        n_per_group: int, people per group at the end
+        n_looks: int, how many checks
+        alpha: float, significance level 
+        n_sims: int, number of times to repeat the sim
+        seed: int, for reproducibility
+    
+    Returns:
+        float: estimated alarm rate. with no effect, this should be close to alpha
+    """
+    rng = np.random.default_rng(seed)
+    wins = 0
+
+    for _ in range(n_sims):
+        outcomes_t = rng.binomial(1, p, n_per_group)
+        outcomes_c = rng.binomial(1, p, n_per_group)
+        success_t = outcomes_t.sum()
+        success_c = outcomes_c.sum()
+        _, p_value = z_test_two_proportion(success_t, success_c, n_per_group, n_per_group)
+        if p_value < alpha:
+            wins += 1
+    return wins/n_sims
+    
