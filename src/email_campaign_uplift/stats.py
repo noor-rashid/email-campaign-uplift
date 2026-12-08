@@ -300,10 +300,13 @@ def simulate_peeking(p: float, n_per_group: int, n_looks: int, alpha: float = 0.
     for _ in range(n_sims):
         outcomes_t = rng.binomial(1, p, n_per_group)
         outcomes_c = rng.binomial(1, p, n_per_group)
-        success_t = outcomes_t.sum()
-        success_c = outcomes_c.sum()
-        _, p_value = z_test_two_proportion(success_t, success_c, n_per_group, n_per_group)
-        if p_value < alpha:
-            wins += 1
+        for k in range(1, n_looks+1):
+            n_seen = n_per_group * k // n_looks
+            success_t = outcomes_t[:n_seen].sum()
+            success_c = outcomes_c[:n_seen].sum()
+            _, p_value = z_test_two_proportion(success_t, success_c, n_seen, n_seen)
+            if p_value < alpha:
+                wins += 1
+                break
     return wins/n_sims
     
