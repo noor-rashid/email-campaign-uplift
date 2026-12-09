@@ -1,9 +1,14 @@
+import numpy as np
+
 from email_campaign_uplift.data import get_metric_group_sizes, load_hillstrom_data
 from email_campaign_uplift.stats import (
+    aa_test_p_values,
     bootstrap_ci_diff,
     calculate_lift,
+    false_positive_rate,
     mde_two_proportion,
     sample_size_two_proportion,
+    simulate_peeking,
     simulate_power,
     srm_check,
     wald_ci_diff,
@@ -100,3 +105,20 @@ if __name__ == "__main__":
     print(f"The sample size required to detect 1 pct point of lift: {sample_size}")
     print(f"The probability of detecting an effect as large as {mde_target*100:.2f} pct points is {power_result:.0%}")
     print(f"The observed lift of {absolute_lift*100:.2f} pct points is {(absolute_lift)/(mde):.1f} times the MDE of {mde*100:.2f} pct points: the test was big enough to detect it")
+    print("\n"*3)
+    print("#"*80)
+    print("\n"*3)
+    print("AA TEST and PEEKING".center(78))
+    print("\n"*3)
+    print("#"*80)
+    control_segment = data.loc[data[group_col]==control_group]
+    visits = control_segment[metric_col]
+    visit_array = np.array(visits)
+    aa_p_values = aa_test_p_values(visit_array, seed=seed)
+    false_alarm_rate = false_positive_rate(aa_p_values, z_test_alpha)
+    print(f"The false alarm rate at alpha = 0.05: {false_alarm_rate}")
+    print(f"The false alarm rate at alpha = 0.5: {false_positive_rate(aa_p_values, 0.5)}")
+    n_looks = range(1,20,5)
+    for n_looks in [1,5,10,20]:
+        rate = simulate_peeking(p_c, n_per_group, n_looks)
+        print(f"n_looks={n_looks:2d} false_alarm_rate={rate:.4f}")
