@@ -310,3 +310,4 @@ def simulate_peeking(p: float, n_per_group: int, n_looks: int, alpha: float = 0.
                 break
     return wins/n_sims
     
+    
