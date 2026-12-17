@@ -118,13 +118,13 @@ source = { editable = "." }
 dependencies = [
     { name = "pandas" },
     { name = "scipy" },
-    { name = "seaborn" },
 ]
 
 [package.dev-dependencies]
 dev = [
     { name = "pytest" },
     { name = "ruff" },
+    { name = "seaborn" },
     { name = "statsmodels" },
 ]
 
@@ -132,13 +132,13 @@ dev = [
 requires-dist = [
     { name = "pandas", specifier = ">=3.1.0" },
     { name = "scipy", specifier = ">=1.18.1" },
-    { name = "seaborn", specifier = ">=0.13.2" },
 ]
 
 [package.metadata.requires-dev]
 dev = [
     { name = "pytest", specifier = ">=9.1.1" },
     { name = "ruff", specifier = ">=0.17.2" },
+    { name = "seaborn", specifier = ">=0.13.2" },
     { name = "statsmodels", specifier = ">=0.15.0" },
 ]
 
