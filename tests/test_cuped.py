@@ -23,7 +23,7 @@ def test_variance_halved_when_correlated():
 def test_no_reduction_when_independent():
     theta = cuped_theta(x, y_ind_gen)
     adjusted_y_ind = cuped_adjust(x, y_ind_gen, theta)
-    result = adjusted_y_ind.var(ddof=1) / adjusted_y_ind.var(ddof=1)
+    result = adjusted_y_ind.var(ddof=1) / y_ind_gen.var(ddof=1)
     assert 0.999 <= result <= 1.0
 
 def test_adjusted_mean_unchanged():
