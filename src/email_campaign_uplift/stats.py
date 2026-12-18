@@ -310,4 +310,41 @@ def simulate_peeking(p: float, n_per_group: int, n_looks: int, alpha: float = 0.
                 break
     return wins/n_sims
     
+def cuped_theta(x: np.array, y:np.array) -> float:
+    """
+    works out how of the outcome the pre-experiment covariate predicts
+
+    Args:
+        x: np.array, covariate, measured pre-experiment period. 
+        y: str, target metric
     
+    Returns:
+        theta: float, identical to the slope in ols regression
+
+    """
+
+    #calculate theta from covariate and target metric
+
+    r = np.corrcoef(x, y)[0,1]
+    theta = r * (y.std() / x.std())
+
+    return theta 
+
+def cuped_adjust(x: np.array, y:np.array, theta: float) -> np.array:
+    """
+    removes the variance that can be explained by the ols regression line. 
+    ajdusted array returned has centred mean
+
+    Args:
+        x: np.array, covariate measured in pre-experiment period
+        y: np.array, target metric
+        theta: float, identical to the slope in ols regression
+
+    Returns:
+        adjusted_metric: np.array of same length as y. With centred mean and reduced variance
+
+    """
+
+    adjusted_metric = y - theta * (x - x.mean())
+
+    return adjusted_metric
