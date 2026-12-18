@@ -1,10 +1,8 @@
-import pytest
- 
 import numpy as np
-
 import pandas as pd
+import pytest
 
-from email_campaign_uplift.stats import cuped_theta, cuped_adjust
+from email_campaign_uplift.stats import cuped_adjust, cuped_theta
 
 rng = np.random.default_rng(seed=42)
 x = rng.normal(loc=100, scale=10, size=10000)
