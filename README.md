@@ -41,7 +41,9 @@ the email. The analysis compares two groups:
 - [Before you trust your A/B test: SRM, AA tests and peeking](posts/hillstrom-ab-test.md).
   This post explains power, SRM, balance checks, the z-test, confidence intervals, AA tests,
   peeking and the decision.
-- CUPED and variance reduction. This post is not complete.
+- [CUPED barely helps reduce variance in Hillstrom data, why?](posts/cuped.md).
+  This post explains how CUPED works, why it gives only a small gain on the Hillstrom data, and
+  when it is worth using.
 
 ## The code
 
